@@ -41060,8 +41060,11 @@ var require_form_data = __commonJS({
     var setToStringTag = require_es_set_tostringtag();
     var hasOwn = require_hasown();
     var populate = require_populate();
+    function escapeLineBreaks(str) {
+      return String(str).replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+    }
     function escapeHeaderParam(str) {
-      return String(str).replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/"/g, "%22");
+      return escapeLineBreaks(str).replace(/"/g, "%22");
     }
     function FormData2(options) {
       if (!(this instanceof FormData2)) {
@@ -41170,7 +41173,7 @@ var require_form_data = __commonJS({
             header = [header];
           }
           if (header.length) {
-            contents += prop + ": " + header.join("; ") + FormData2.LINE_BREAK;
+            contents += escapeLineBreaks(prop + ": " + header.join("; ")) + FormData2.LINE_BREAK;
           }
         }
       }
